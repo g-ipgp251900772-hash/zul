@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Fredoka', system-ui, -apple-system, sans-serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: #fdfcf7;
+    color: #0f172a;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Animasi mesra murid menggunakan transform & opacity sahaja */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes owlHop {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  35% { transform: translateY(-10px) scale(0.96, 1.05); }
+  70% { transform: translateY(0) scale(1.04, 0.96); }
+}
+
+@keyframes gentleShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+@keyframes sparklePop {
+  0% { transform: scale(0.8); opacity: 0; }
+  60% { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes cloudDrift {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(18px); }
+}
+
+@keyframes waveSlide {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(-14px); }
+}
+
+.animate-float {
+  animation: floatSlow 3.6s ease-in-out infinite;
+}
+
+.animate-owl-hop {
+  animation: owlHop 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-shake {
+  animation: gentleShake 0.42s ease-in-out;
+}
+
+.animate-pop {
+  animation: sparklePop 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-cloud {
+  animation: cloudDrift 9s ease-in-out infinite;
+}
+
+.animate-wave {
+  animation: waveSlide 5s ease-in-out infinite;
+}
+
+/* Kesan kad terbalik 3D */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Sokongan pengguna kurang pergerakan */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-owl-hop,
+  .animate-shake,
+  .animate-pop,
+  .animate-cloud,
+  .animate-wave {
+    animation: none !important;
+  }
+}
+
+/* Gaya cetakan untuk Kad Pencapaian */
+@media print {
+  header,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+
+  .print-card {
+    box-shadow: none !important;
+    border: 2px solid #0284c7 !important;
+    margin: 0 auto !important;
+  }
+}

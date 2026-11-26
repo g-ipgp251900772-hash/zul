@@ -1,0 +1,6 @@
+{
+  "name": "Detektif Penyayang: Misi Cari Maklumat!",
+  "description": "Aplikasi pendidikan interaktif Bahasa Melayu Tahun 5 (SK 2.1, SP 2.1.1) bertema Kampung Penyayang untuk menguasai maklumat tersurat, tersirat dan memberikan respons yang sesuai.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
